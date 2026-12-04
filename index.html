@@ -55,7 +55,8 @@ a{color:#F1EDE6} a:hover{color:#F2F600}
 .marquee{animation:drift 38s linear infinite}
 @keyframes swing{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(5deg)}}
 .swing{transform-origin:50% -120px; animation:swing 5s ease-in-out infinite}
-@media (prefers-reduced-motion: reduce){.swim,.marquee,.swing{animation:none}}
+.event-card{transition:transform .2s ease, box-shadow .2s ease} .event-card:hover{color:#161618; transform:translateY(-4px) rotate(-0.6deg); box-shadow:0 30px 70px rgba(0,0,0,0.55)} .event-card:focus-visible{outline:3px solid #FF2F8A; outline-offset:4px}
+@media (prefers-reduced-motion: reduce){.swim,.marquee,.swing{animation:none} .event-card{transition:none}}
 </style>
 </head>
 <body>
@@ -91,13 +92,16 @@ a{color:#F1EDE6} a:hover{color:#F2F600}
   <div style="flex: 0 1 380px; width: 100%; max-width: 380px; border-radius: 24px; overflow: hidden; background: #FFFFFF; box-shadow: 0 24px 60px rgba(0,0,0,0.45)">
     <iframe src="https://www.instagram.com/reel/DgW2YVQzQU0/embed/" title="Rooots Christmas puppet show reel on Instagram" style="display: block; width: 100%; height: 640px; border: 0" scrolling="no" allowtransparency="true" allow="autoplay; encrypted-media; picture-in-picture; clipboard-write" allowfullscreen></iframe>
   </div>
-  <div style="flex: 1 1 320px; max-width: 460px">
-    <p style="margin: 0 0 12px; font-size: 13px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: #F2F600">Christmas puppet show</p>
-    <h3 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: clamp(32px, 4.2vw, 56px); line-height: 1; letter-spacing: -0.035em; color: #F1EDE6">Is Christmas only for <em style="font-family: 'Instrument Serif', serif; font-weight: 400">pine trees?</em></h3>
-    <p style="margin: 16px 0 0; font-size: 18px; line-height: 1.5; color: #C4BFB8">Our interactive Christmas puppet show is back. For kids below 14, with a parent along.</p>
-    <p style="margin: 18px 0 0; font-size: 20px; line-height: 1.4; font-weight: 700; color: #F1EDE6">Sun 13 Dec · 5:30 pm<br>Turning Pages, Jakkur</p>
-    <a href="https://www.turningpages.space/events/interactive-christmas-puppet-show" target="_blank" rel="noopener" style="display: inline-flex; align-items: center; min-height: 56px; margin-top: 24px; padding: 0 28px; border-radius: 999px; background: #F2F600; color: #161618; font-weight: 700; font-size: 18px; text-decoration: none">Book your seats</a>
-  </div>
+  <a class="event-card" href="https://www.turningpages.space/events/interactive-christmas-puppet-show" target="_blank" rel="noopener" aria-label="Book seats: Is Christmas only for pine trees? Sun 13 Dec, 5:30 pm at Turning Pages, Jakkur" style="flex: 1 1 320px; max-width: 460px; display: flex; flex-direction: column; gap: 18px; padding: clamp(24px, 3vw, 36px); border-radius: 28px; background: #F2F600; color: #161618; text-decoration: none; box-shadow: 0 24px 60px rgba(0,0,0,0.45)">
+    <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; font-size: 13px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: #3A3540"><span>Christmas puppet show</span><span>Kids below 14</span></div>
+    <h3 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: clamp(30px, 3.6vw, 48px); line-height: 1; letter-spacing: -0.035em">Is Christmas only for <em style="font-family: 'Instrument Serif', serif; font-weight: 400">pine trees?</em></h3>
+    <p style="margin: 0; font-size: 17px; line-height: 1.5; color: #3A3540">An interactive puppet show, with a parent along.</p>
+    <div style="display: grid; grid-template-columns: auto 1fr; gap: 6px 16px; padding-top: 16px; border-top: 1.5px solid rgba(22,22,24,0.25); font-size: 18px; line-height: 1.35">
+      <span style="font-weight: 600; color: #3A3540">When</span><span style="font-weight: 700">Sun 13 Dec · 5:30 pm</span>
+      <span style="font-weight: 600; color: #3A3540">Where</span><span style="font-weight: 700">Turning Pages, Jakkur</span>
+    </div>
+    <span class="event-cta" style="align-self: flex-start; display: inline-flex; align-items: center; gap: 10px; min-height: 52px; padding: 0 24px; border-radius: 999px; background: #161618; color: #F1EDE6; font-weight: 700; font-size: 17px">Book your seats <span aria-hidden="true">→</span></span>
+  </a>
 </div>
 </div>
 </section>

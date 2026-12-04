@@ -55,9 +55,16 @@ a{color:#F1EDE6} a:hover{color:#F2F600}
 .marquee{animation:drift 38s linear infinite}
 @keyframes swing{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(5deg)}}
 .swing{transform-origin:50% -120px; animation:swing 5s ease-in-out infinite}
-.event-card{transition:transform .2s ease, box-shadow .2s ease} .event-card:hover{color:#161618; transform:translateY(-4px) rotate(-0.6deg); box-shadow:0 30px 70px rgba(0,0,0,0.55)} .event-card:focus-visible{outline:3px solid #FF2F8A; outline-offset:4px}
-@media (prefers-reduced-motion: reduce){.swim,.marquee,.swing{animation:none} .event-card{transition:none}}
-</style>
+.event-grid{display:grid; grid-template-columns:repeat(auto-fill, minmax(300px, 1fr)); gap:20px}
+.event-card{display:flex; flex-direction:column; gap:14px; padding:clamp(22px, 2.6vw, 32px); border-radius:24px; background:#F2F600; color:#161618; box-shadow:0 20px 50px rgba(0,0,0,0.4)}
+.event-title{margin:0; font-family:'Bricolage Grotesque', sans-serif; font-weight:800; font-size:clamp(26px, 2.6vw, 34px); line-height:1.05; letter-spacing:-0.03em}
+.event-title em{font-family:'Instrument Serif', serif; font-weight:400}
+.event-desc{margin:0; font-size:17px; line-height:1.5; color:#3A3540}
+.event-meta{margin:0; padding-top:14px; border-top:1.5px solid rgba(22,22,24,0.25); display:grid; grid-template-columns:auto 1fr; gap:6px 16px; font-size:17px; line-height:1.35}
+.event-meta dt{font-weight:600; color:#3A3540} .event-meta dd{margin:0; font-weight:700}
+.event-btn{margin-top:auto; align-self:flex-start; display:inline-flex; align-items:center; gap:10px; min-height:52px; padding:0 24px; border-radius:999px; background:#161618; color:#F1EDE6; font-weight:700; font-size:17px; text-decoration:none; transition:transform .2s ease}
+.event-btn:hover{color:#F2F600; transform:translateX(3px)} .event-btn:focus-visible{outline:3px solid #FF2F8A; outline-offset:3px}
+@media (prefers-reduced-motion: reduce){.swim,.marquee,.swing{animation:none} </style>
 </head>
 <body>
 <div style="position: relative; overflow: hidden; background: #161618; color: #F1EDE6; font-family: 'Instrument Sans', system-ui, sans-serif">
@@ -84,24 +91,34 @@ a{color:#F1EDE6} a:hover{color:#F2F600}
 </section>
 
 <section id="events" aria-labelledby="events-title" style="position: relative; z-index: 2; scroll-margin-top: 24px; padding: 0 clamp(20px, 4vw, 48px) clamp(64px, 8vw, 110px); margin-top: clamp(-90px, -6vw, -40px)">
-<div style="max-width: 1100px; margin: 0 auto clamp(28px, 4vw, 48px)">
-  <p style="margin: 0 0 8px; font-size: 13px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: #9F9A93">Events</p>
-  <h2 id="events-title" style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: clamp(40px, 5.6vw, 80px); letter-spacing: -0.035em; line-height: 0.95; color: #F1EDE6">Upcoming <span style="font-family: 'Instrument Serif', serif; font-style: italic; font-weight: 400">next</span></h2>
+<div style="max-width: 1100px; margin: 0 auto; display: flex; flex-direction: column; gap: clamp(28px, 4vw, 48px)">
+<h2 id="events-title" style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: clamp(40px, 5.6vw, 80px); letter-spacing: -0.035em; line-height: 0.95; color: #F1EDE6">Events</h2>
+
+<!-- EVENT CARDS: to add an event, copy one <article class="event-card"> ... </article> block and change its text and link. Newest first. -->
+<div class="event-grid">
+
+<article class="event-card">
+  <h3 class="event-title">Is Christmas only for <em>pine trees?</em></h3>
+  <p class="event-desc">An interactive Christmas puppet show for kids below 14, with a parent along.</p>
+  <dl class="event-meta">
+    <dt>Venue</dt><dd>Turning Pages, Jakkur</dd>
+    <dt>Date</dt><dd>Sun 13 Dec 2026</dd>
+    <dt>Time</dt><dd>5:30 pm</dd>
+  </dl>
+  <a class="event-btn" href="https://www.turningpages.space/events/interactive-christmas-puppet-show" target="_blank" rel="noopener">Book now <span aria-hidden="true">→</span></a>
+</article>
+
 </div>
-<div style="max-width: 1100px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: clamp(24px, 4vw, 64px)">
+
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: clamp(24px, 4vw, 56px); margin-top: clamp(16px, 3vw, 40px)">
   <div style="flex: 0 1 380px; width: 100%; max-width: 380px; border-radius: 24px; overflow: hidden; background: #FFFFFF; box-shadow: 0 24px 60px rgba(0,0,0,0.45)">
     <iframe src="https://www.instagram.com/reel/DgW2YVQzQU0/embed/" title="Rooots Christmas puppet show reel on Instagram" style="display: block; width: 100%; height: 640px; border: 0" scrolling="no" allowtransparency="true" allow="autoplay; encrypted-media; picture-in-picture; clipboard-write" allowfullscreen></iframe>
   </div>
-  <a class="event-card" href="https://www.turningpages.space/events/interactive-christmas-puppet-show" target="_blank" rel="noopener" aria-label="Book seats: Is Christmas only for pine trees? Sun 13 Dec, 5:30 pm at Turning Pages, Jakkur" style="flex: 1 1 320px; max-width: 460px; display: flex; flex-direction: column; gap: 18px; padding: clamp(24px, 3vw, 36px); border-radius: 28px; background: #F2F600; color: #161618; text-decoration: none; box-shadow: 0 24px 60px rgba(0,0,0,0.45)">
-    <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; font-size: 13px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: #3A3540"><span>Christmas puppet show</span><span>Kids below 14</span></div>
-    <h3 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: clamp(30px, 3.6vw, 48px); line-height: 1; letter-spacing: -0.035em">Is Christmas only for <em style="font-family: 'Instrument Serif', serif; font-weight: 400">pine trees?</em></h3>
-    <p style="margin: 0; font-size: 17px; line-height: 1.5; color: #3A3540">An interactive puppet show, with a parent along.</p>
-    <div style="display: grid; grid-template-columns: auto 1fr; gap: 6px 16px; padding-top: 16px; border-top: 1.5px solid rgba(22,22,24,0.25); font-size: 18px; line-height: 1.35">
-      <span style="font-weight: 600; color: #3A3540">When</span><span style="font-weight: 700">Sun 13 Dec · 5:30 pm</span>
-      <span style="font-weight: 600; color: #3A3540">Where</span><span style="font-weight: 700">Turning Pages, Jakkur</span>
-    </div>
-    <span class="event-cta" style="align-self: flex-start; display: inline-flex; align-items: center; gap: 10px; min-height: 52px; padding: 0 24px; border-radius: 999px; background: #161618; color: #F1EDE6; font-weight: 700; font-size: 17px">Book your seats <span aria-hidden="true">→</span></span>
-  </a>
+  <div style="flex: 1 1 300px; max-width: 460px">
+    <p style="margin: 0 0 12px; font-size: 13px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: #F2F600">From our last show</p>
+    <p style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: clamp(26px, 3vw, 40px); line-height: 1.05; letter-spacing: -0.03em; color: #F1EDE6">30 curious kids, one big question.</p>
+  </div>
+</div>
 </div>
 </section>
 
